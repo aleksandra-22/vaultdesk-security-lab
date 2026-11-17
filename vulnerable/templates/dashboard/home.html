@@ -9,8 +9,60 @@
 
 {% block content %}
 
-    <h1>Welcome to VaultDesk</h1>
+<div class="dashboard-header">
+    <div>
+        <h1>Welcome back, {{ request.user.username }}!</h1>
+        <p>Here's an overview of your documents.</p>
+    </div>
 
-    <p>Your documents, organized in one place.</p>
+    <button class="primary-button" disabled>
+        + Upload document
+    </button>
+</div>
+
+<!-- Overview cards -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">Total Documents</div>
+        <div class="stat-value">0</div>
+        <div class="stat-description">Documents in your workspace</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Storage Used</div>
+        <div class="stat-value">0 MB</div>
+        <div class="stat-description">Your current storage usage</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Shared Documents</div>
+        <div class="stat-value">0</div>
+        <div class="stat-description">Documents shared with others</div>
+    </div>
+
+</div>
+
+<!-- Recent documents -->
+
+<div class="documents-section">
+
+    <div class="section-header">
+        <div>
+            <h2>Recent Documents</h2>
+            <p>Your recently uploaded files will appear here.</p>
+        </div>
+
+        <a href="#" class="view-all-link">View all</a>
+    </div>
+
+    <div class="empty-state">
+        <div class="empty-state-icon">📁</div>
+        <h3>No documents yet</h3>
+        <p>Upload your first document to get started.</p>
+    </div>
+
+</div>
 
 {% endblock %}
