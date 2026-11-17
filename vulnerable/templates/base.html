@@ -36,7 +36,14 @@
                 </div>
 
                 <div class="user-menu">
-                    <span>Welcome to VaultDesk</span>
+                    <span>Welcome, {{ request.user.username }}</span>
+
+                    <form method="POST" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-button">
+                            Log out
+                        </button>
+                    </form>
                 </div>
             </header>
 

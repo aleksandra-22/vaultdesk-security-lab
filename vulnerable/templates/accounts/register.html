@@ -1,0 +1,26 @@
+
+{% extends 'auth_base.html' %}
+
+{% block title %}Create Account | VaultDesk{% endblock %}
+
+{% block content %}
+
+<h1>Create an account</h1>
+<p class="auth-subtitle">Get started with VaultDesk.</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="auth-button">
+        Create account
+    </button>
+</form>
+
+<p class="auth-footer">
+    Already have an account?
+    <a href="{% url 'accounts:login' %}">Log in</a>
+</p>
+
+{% endblock %}
