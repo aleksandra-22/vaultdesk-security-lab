@@ -1,0 +1,53 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}VaultDesk{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                VaultDesk
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link">My Documents</a>
+                <a href="#" class="nav-link">Shared with Me</a>
+                <a href="#" class="nav-link">Settings</a>
+            </nav>
+        </aside>
+
+        <div class="main-container">
+
+            <header class="topbar">
+                <div class="page-heading">
+                    {% block page_heading %}Dashboard{% endblock %}
+                </div>
+
+                <div class="user-menu">
+                    <span>Welcome to VaultDesk</span>
+                </div>
+            </header>
+
+            <main class="content">
+                {% block content %}
+                {% endblock %}
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
