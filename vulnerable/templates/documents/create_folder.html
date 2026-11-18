@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Create Folder</h1>
+        <p>Organize your documents into folders.</p>
+    </div>
+</div>
+
+<div class="content-card">
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="detail-actions">
+            <button type="submit" class="primary-button">
+                Create Folder
+            </button>
+
+            <a href="{% url 'documents:my_documents' %}">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}
