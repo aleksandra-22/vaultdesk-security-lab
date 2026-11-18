@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Rename Folder</h1>
+        <p>Change the name of {{ folder.name }}.</p>
+    </div>
+</div>
+
+<div class="content-card">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="detail-actions">
+            <button type="submit" class="primary-button">
+                Save Changes
+            </button>
+
+            <a href="{% url 'documents:folder_detail' folder.id %}">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,16 +1,35 @@
 {% extends 'base.html' %}
 
 {% block content %}
-
 <div class="page-header">
     <div>
         <h1>My Documents</h1>
-        <p>Manage the documents in your workspace.</p>
+        <p>Manage and organize your files.</p>
     </div>
 
-    <a href="{% url 'documents:upload' %}" class="primary-button">
-        Upload Document
-    </a>
+    <div>
+        <a href="{% url 'documents:create_folder' %}" class="secondary-button">
+            + New Folder
+        </a>
+        <a href="{% url 'documents:upload' %}" class="primary-button">
+            Upload Document
+        </a>
+    </div>
+</div>
+<h2>My Folders</h2>
+
+<div class="document-grid">
+    {% for folder in folders %}
+        <div class="content-card">
+            <h3>
+                <a href="{% url 'documents:folder_detail' folder.id %}">
+                    📁 {{ folder.name }}
+                </a>
+            </h3>
+        </div>
+    {% empty %}
+        <p>You haven't created any folders yet.</p>
+    {% endfor %}
 </div>
 
 <div class="content-card">
