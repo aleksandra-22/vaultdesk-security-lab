@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>{{ document.title }}</h1>
+        <p>Document details and information.</p>
+    </div>
+</div>
+
+<div class="content-card">
+
+    <div class="document-details">
+
+        <div class="detail-row">
+            <strong>Description</strong>
+            <span>{{ document.description|default:"No description provided" }}</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>File name</strong>
+            <span>{{ document.file.name }}</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Uploaded</strong>
+            <span>{{ document.uploaded_at|date:"d M Y, H:i" }}</span>
+        </div>
+
+        <div class="detail-row">
+            <strong>Last updated</strong>
+            <span>{{ document.updated_at|date:"d M Y, H:i" }}</span>
+        </div>
+
+        {% if document.is_image %}
+            <div class="detail-preview">
+                <img src="{{ document.file.url }}" alt="{{ document.title }}">
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'documents:download' document.id %}"
+           class="primary-button">
+            Download
+        </a>
+
+        <form method="POST"
+              action="{% url 'documents:delete' document.id %}">
+            {% csrf_token %}
+            <button type="submit"
+                    class="logout-button"
+                    onclick="return confirm('Are you sure you want to delete this document?');">
+                Delete
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}
