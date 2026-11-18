@@ -42,6 +42,11 @@
     </div>
 
     <div class="detail-actions">
+        <a href="{% url 'documents:edit' document.id %}"
+            class="primary-button">
+            Edit Document
+        </a>
+
         <a href="{% url 'documents:download' document.id %}"
            class="primary-button">
             Download

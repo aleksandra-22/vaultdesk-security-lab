@@ -21,4 +21,9 @@ urlpatterns = [
         views.document_detail,
         name='detail'
     ),
+    path(
+        '<int:document_id>/edit/',
+        views.edit_document,
+        name='edit'
+    ),
 ]

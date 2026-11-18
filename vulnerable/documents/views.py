@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.http import FileResponse, Http404
 from django.views.decorators.http import require_POST
 from .forms import DocumentForm
@@ -79,4 +80,37 @@ def document_detail(request, document_id):
         request,
         'documents/detail.html',
         {'document': document}
+    )
+
+@login_required
+def edit_document(request, document_id):
+    document = Document.objects.filter(
+        id=document_id,
+        owner=request.user
+    ).first()
+
+    if not document:
+        raise Http404("Document not found")
+
+    if request.method == 'POST':
+        form = DocumentForm(request.POST, instance=document)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Document updated successfully.')
+            return redirect(
+                'documents:detail',
+                document_id=document.id
+            )
+
+    else:
+        form = DocumentForm(instance=document)
+
+    return render(
+        request,
+        'documents/edit.html',
+        {
+            'form': form,
+            'document': document
+        }
     )
