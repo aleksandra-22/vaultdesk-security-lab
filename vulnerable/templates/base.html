@@ -21,8 +21,8 @@
             </div>
 
             <nav>
-                <a href="#" class="nav-link active">Dashboard</a>
-                <a href="#" class="nav-link">My Documents</a>
+                <a href="{% url 'home' %}" class="nav-link active">Dashboard</a>
+                <a href="{% url 'documents:my_documents' %}" class="nav-link">My Documents</a>
                 <a href="{% url 'documents:shared_with_me' %}" class="nav-link">
                     Shared with Me
                 </a>
