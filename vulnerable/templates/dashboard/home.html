@@ -26,19 +26,19 @@
 
     <div class="stat-card">
         <div class="stat-label">Total Documents</div>
-        <div class="stat-value">0</div>
+        <div class="stat-value">{{ total_documents }}</div>
         <div class="stat-description">Documents in your workspace</div>
     </div>
 
     <div class="stat-card">
         <div class="stat-label">Storage Used</div>
-        <div class="stat-value">0 MB</div>
+        <div class="stat-value">{{ total_storage }} MB</div>
         <div class="stat-description">Your current storage usage</div>
     </div>
 
     <div class="stat-card">
         <div class="stat-label">Shared Documents</div>
-        <div class="stat-value">0</div>
+        <div class="stat-value">{{ shared_documents }}</div>
         <div class="stat-description">Documents shared with others</div>
     </div>
 
@@ -54,14 +54,35 @@
             <p>Your recently uploaded files will appear here.</p>
         </div>
 
-        <a href="#" class="view-all-link">View all</a>
+        <a href="{% url 'documents:my_documents' %}"
+           class="view-all-link">
+            View all
+        </a>
     </div>
 
-    <div class="empty-state">
-        <div class="empty-state-icon">📁</div>
-        <h3>No documents yet</h3>
-        <p>Upload your first document to get started.</p>
-    </div>
+    {% if recent_documents %}
+        <div class="recent-documents-list">
+            {% for document in recent_documents %}
+                <div class="recent-document-item">
+                    <div class="document-info">
+                        <h4>{{ document.title }}</h4>
+                        <p>{{ document.uploaded_at|date:"d M Y" }}</p>
+                    </div>
+
+                    <a href="{% url 'documents:detail' document.id %}"
+                       class="view-all-link">
+                        View
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">📁</div>
+            <h3>No documents yet</h3>
+            <p>Upload your first document to get started.</p>
+        </div>
+    {% endif %}
 
 </div>
 

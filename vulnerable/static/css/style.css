@@ -418,3 +418,52 @@ body {
     color: #065f46;
     border: 1px solid #a7f3d0;
 }
+
+/* Recent Documents */
+
+.recent-documents-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.recent-document-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #eaecef;
+    gap: 20px;
+}
+
+.recent-document-item:last-child {
+    border-bottom: none;
+}
+
+.document-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #263247;
+    margin: 0 0 5px;
+}
+
+.document-info p {
+    font-size: 12px;
+    color: #8993a4;
+    margin: 0;
+}
+
+.recent-document-item .view-all-link {
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.recent-document-item .view-all-link:hover {
+    text-decoration: underline;
+}
+
+.recent-document-item {
+    gap: 12px;
+}
