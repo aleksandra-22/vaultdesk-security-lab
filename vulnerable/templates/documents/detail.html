@@ -42,16 +42,31 @@
     </div>
 
     <div class="detail-actions">
+        {% if is_owner %}
+            <a href="{% url 'documents:manage_shares' document.id %}"
+                class="primary-button">
+                Manage Sharing
+            </a>
+
+            <a href="{% url 'documents:share' document.id %}"
+                class="primary-button">
+                Share Document
+            </a>
+        {% endif %}
+
+        {% if can_edit %}
         <a href="{% url 'documents:edit' document.id %}"
             class="primary-button">
             Edit Document
         </a>
+        {% endif %}
 
         <a href="{% url 'documents:download' document.id %}"
            class="primary-button">
             Download
         </a>
 
+        {% if is_owner %}
         <form method="POST"
               action="{% url 'documents:delete' document.id %}">
             {% csrf_token %}
@@ -61,6 +76,7 @@
                 Delete
             </button>
         </form>
+        {% endif %}
     </div>
 
 </div>

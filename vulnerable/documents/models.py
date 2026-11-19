@@ -64,3 +64,44 @@ class Document(models.Model):
         blank=True,
         related_name='documents'
     )
+
+class DocumentShare(models.Model):
+
+    VIEWER = 'viewer'
+    EDITOR = 'editor'
+
+    PERMISSION_CHOICES = [
+        (VIEWER, 'Viewer'),
+        (EDITOR, 'Editor'),
+    ]
+
+    document = models.ForeignKey(
+        Document,
+        on_delete=models.CASCADE,
+        related_name='shares'
+    )
+
+    shared_with = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='shared_documents'
+    )
+
+    permission = models.CharField(
+        max_length=10,
+        choices=PERMISSION_CHOICES,
+        default=VIEWER
+    )
+
+    shared_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['document', 'shared_with'],
+                name='unique_document_share'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.document.title} shared with {self.shared_with.username}'

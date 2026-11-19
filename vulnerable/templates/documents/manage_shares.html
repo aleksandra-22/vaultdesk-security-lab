@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Manage Sharing</h1>
+        <p>Manage access to "{{ document.title }}".</p>
+    </div>
+</div>
+
+<div class="content-card">
+
+    {% for share in shares %}
+
+        <div class="share-item">
+
+            <div>
+                <h3>{{ share.shared_with.username }}</h3>
+                <p>Permission: {{ share.get_permission_display }}</p>
+            </div>
+
+            <form
+                method="POST"
+                action="{% url 'documents:revoke_access' document.id share.id %}"
+                onsubmit="return confirm('Are you sure you want to revoke this user’s access?');"
+            >
+                {% csrf_token %}
+
+                <button type="submit" class="logout-button">
+                    Revoke Access
+                </button>
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <p>This document hasn't been shared with anyone.</p>
+
+    {% endfor %}
+
+</div>
+
+<div class="detail-actions">
+    <a href="{% url 'documents:detail' document.id %}">
+        Back to Document
+    </a>
+</div>
+
+{% endblock %}

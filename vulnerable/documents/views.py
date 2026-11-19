@@ -3,8 +3,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import FileResponse, Http404, request
 from django.views.decorators.http import require_POST
-from .forms import DocumentForm, FolderForm
-from .models import Document, Folder
+from django.db.models import Q
+from .forms import DocumentForm, FolderForm, DocumentShareForm
+from .models import Document, Folder, DocumentShare
 
 @login_required
 def upload_document(request):
@@ -40,10 +41,13 @@ def my_documents(request):
 
 @login_required
 def download_document(request, document_id):
+
     document = Document.objects.filter(
-        id=document_id,
-        owner=request.user
-    ).first()
+        id=document_id
+    ).filter(
+        Q(owner=request.user) |
+        Q(shares__shared_with=request.user)
+    ).distinct().first()
 
     if not document:
         raise Http404("Document not found")
@@ -72,10 +76,20 @@ def delete_document(request, document_id):
 
 @login_required
 def document_detail(request, document_id):
+
     document = Document.objects.filter(
-        id=document_id,
-        owner=request.user
-    ).first()
+        id=document_id
+    ).filter(
+        Q(owner=request.user) |
+        Q(shares__shared_with=request.user)
+    ).distinct().first()
+
+    is_owner = document.owner == request.user
+
+    can_edit = is_owner or document.shares.filter(
+        shared_with=request.user,
+        permission=DocumentShare.EDITOR
+    ).exists()
 
     if not document:
         raise Http404("Document not found")
@@ -83,15 +97,24 @@ def document_detail(request, document_id):
     return render(
         request,
         'documents/detail.html',
-        {'document': document}
+        {
+            'document': document,
+            'is_owner': is_owner,
+            'can_edit': can_edit,
+        }
     )
 
 @login_required
 def edit_document(request, document_id):
     document = Document.objects.filter(
-        id=document_id,
-        owner=request.user
-    ).first()
+        id=document_id
+    ).filter(
+        Q(owner=request.user) |
+        Q(
+            shares__shared_with=request.user,
+            shares__permission=DocumentShare.EDITOR
+        )
+    ).distinct().first()
 
     if not document:
         raise Http404("Document not found")
@@ -234,3 +257,119 @@ def delete_folder(request, folder_id):
     )
 
     return redirect('documents:my_documents')
+
+@login_required
+def share_document(request, document_id):
+
+    document = Document.objects.filter(
+        id=document_id,
+        owner=request.user
+    ).first()
+
+    if not document:
+        raise Http404("Document not found")
+
+    if request.method == 'POST':
+        form = DocumentShareForm(
+            request.POST,
+            user=request.user,
+            document=document
+        )
+
+        if form.is_valid():
+            share = form.save(commit=False)
+            share.document = document
+            share.save()
+
+            messages.success(
+                request,
+                'Document shared successfully.'
+            )
+
+            return redirect(
+                'documents:detail',
+                document_id=document.id
+            )
+
+    else:
+        form = DocumentShareForm(
+            user=request.user,
+            document=document
+        )
+
+    return render(
+        request,
+        'documents/share_document.html',
+        {
+            'form': form,
+            'document': document,
+        }
+    )
+
+@login_required
+def shared_with_me(request):
+    shares = DocumentShare.objects.filter(
+        shared_with=request.user
+    ).select_related('document', 'document__owner')
+
+    return render(
+        request,
+        'documents/shared_with_me.html',
+        {'shares': shares}
+    )
+
+@login_required
+@require_POST
+def revoke_access(request, document_id, share_id):
+
+    document = Document.objects.filter(
+        id=document_id,
+        owner=request.user
+    ).first()
+
+    if not document:
+        raise Http404("Document not found")
+
+    share = DocumentShare.objects.filter(
+        id=share_id,
+        document=document
+    ).first()
+
+    if not share:
+        raise Http404("Share not found")
+
+    share.delete()
+
+    messages.success(
+        request,
+        'Document access revoked successfully.'
+    )
+
+    return redirect(
+        'documents:manage_shares',
+        document_id=document.id
+    )
+
+@login_required
+def manage_shares(request, document_id):
+
+    document = Document.objects.filter(
+        id=document_id,
+        owner=request.user
+    ).first()
+
+    if not document:
+        raise Http404("Document not found")
+
+    shares = DocumentShare.objects.filter(
+        document=document
+    ).select_related('shared_with')
+
+    return render(
+        request,
+        'documents/manage_shares.html',
+        {
+            'document': document,
+            'shares': shares,
+        }
+    )
