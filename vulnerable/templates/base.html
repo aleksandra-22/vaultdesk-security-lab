@@ -23,7 +23,9 @@
             <nav>
                 <a href="#" class="nav-link active">Dashboard</a>
                 <a href="#" class="nav-link">My Documents</a>
-                <a href="#" class="nav-link">Shared with Me</a>
+                <a href="{% url 'documents:shared_with_me' %}" class="nav-link">
+                    Shared with Me
+                </a>
                 <a href="#" class="nav-link">Settings</a>
             </nav>
         </aside>

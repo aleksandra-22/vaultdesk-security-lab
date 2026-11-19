@@ -1,6 +1,6 @@
 from django import forms
-from .models import Document, Folder
-
+from django.contrib.auth.models import User
+from .models import Document, Folder, DocumentShare
 
 class DocumentForm(forms.ModelForm):
 
@@ -24,3 +24,25 @@ class FolderForm(forms.ModelForm):
     class Meta:
         model = Folder
         fields = ['name']
+
+class DocumentShareForm(forms.ModelForm):
+
+    class Meta:
+        model = DocumentShare
+        fields = ['shared_with', 'permission']
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user')
+        document = kwargs.pop('document')
+
+        super().__init__(*args, **kwargs)
+
+        existing_shares = DocumentShare.objects.filter(
+            document=document
+        ).values_list('shared_with_id', flat=True)
+
+        self.fields['shared_with'].queryset = User.objects.exclude(
+            id=user.id
+        ).exclude(
+            id__in=existing_shares
+        )

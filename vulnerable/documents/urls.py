@@ -42,4 +42,24 @@ urlpatterns = [
         views.delete_folder,
         name='delete_folder'
     ),
+    path(
+        '<int:document_id>/share/',
+        views.share_document,
+        name='share'
+    ),
+    path(
+        'shared/',
+        views.shared_with_me,
+        name='shared_with_me'
+    ),
+    path(
+        '<int:document_id>/shares/<int:share_id>/revoke/',
+        views.revoke_access,
+        name='revoke_access'
+    ),
+    path(
+        '<int:document_id>/shares/',
+        views.manage_shares,
+        name='manage_shares'
+    ),
 ]

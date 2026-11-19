@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Shared with Me</h1>
+        <p>Documents other users have shared with you.</p>
+    </div>
+</div>
+
+<div class="document-grid">
+
+    {% for share in shares %}
+
+        <div class="content-card">
+
+            <h3>{{ share.document.title }}</h3>
+
+            <p>{{ share.document.description }}</p>
+
+            <p>
+                Shared by: {{ share.document.owner.username }}
+            </p>
+
+            <p>
+                Permission: {{ share.get_permission_display }}
+            </p>
+
+            <a href="{% url 'documents:detail' share.document.id %}">
+                View Document
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No documents have been shared with you yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

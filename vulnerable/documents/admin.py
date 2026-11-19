@@ -1,7 +1,8 @@
 from django.contrib import admin
-from .models import Document, Folder
+from .models import Document, Folder, DocumentShare
 
 admin.site.register(Folder)
+admin.site.register(DocumentShare)
 
 @admin.register(Document)
 class DocumentAdmin(admin.ModelAdmin):
