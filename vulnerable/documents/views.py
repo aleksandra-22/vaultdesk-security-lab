@@ -170,7 +170,17 @@ def create_folder(request):
 
 @login_required
 def my_documents(request):
+
+    search_query = request.GET.get('q', '')
+
     documents = Document.objects.filter(owner=request.user)
+
+    if search_query:
+        documents = documents.filter(
+            Q(title__icontains=search_query) |
+            Q(description__icontains=search_query)
+        )
+
     folders = Folder.objects.filter(owner=request.user)
 
     return render(
@@ -179,6 +189,7 @@ def my_documents(request):
         {
             'documents': documents,
             'folders': folders,
+            'search_query': search_query,
         }
     )
 
