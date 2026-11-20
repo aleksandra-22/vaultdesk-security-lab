@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Account Settings</h1>
+        <p>Manage your account information.</p>
+    </div>
+</div>
+
+<div class="content-card">
+    <h2>Profile Information</h2>
+    <p>Update your account details below.</p>
+
+    <div class="settings-info">
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+        <p><strong>Member since:</strong> {{ request.user.date_joined|date:"d M Y" }}</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Email Address</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div class="error-message">
+                    {{ form.email.errors }}
+                </div>
+            {% endif %}
+        </div>
+        </br>
+        <button type="submit" class="primary-button">
+            Save Changes
+        </button>
+    </form>
+    </br>
+    <a href="{% url 'change_password' %}" class="primary-button">
+        Change Password
+    </a>
+</div>
+
+{% endblock %}
