@@ -79,10 +79,10 @@ def document_detail(request, document_id):
 
     document = Document.objects.filter(
         id=document_id
-    ).filter(
-        Q(owner=request.user) |
-        Q(shares__shared_with=request.user)
-    ).distinct().first()
+    ).first()
+
+    if not document:
+        raise Http404("Document not found")
 
     is_owner = document.owner == request.user
 
@@ -90,9 +90,6 @@ def document_detail(request, document_id):
         shared_with=request.user,
         permission=DocumentShare.EDITOR
     ).exists()
-
-    if not document:
-        raise Http404("Document not found")
 
     return render(
         request,
