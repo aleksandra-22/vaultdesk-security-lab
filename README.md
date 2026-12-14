@@ -1,5 +1,7 @@
 # VaultDesk
 
+**Status: Work in Progress**
+
 **An Intentionally Vulnerable Web Application for Penetration Testing Practice**
 
 VaultDesk is a document management web application developed with Python and Django. It simulates a SaaS platform where users can register, authenticate, upload, manage, and share documents.
